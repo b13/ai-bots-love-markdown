@@ -362,7 +362,7 @@ Huge credits to Dries Buytaert's inspiration on this topic:
 - [The Third Audience](https://dri.es/the-third-audience)
 - [RSS Auto-Discovery](https://dri.es/rss-auto-discovery)
 
-[Find more TYPO3 extensions we have developed](https://b13.com/useful-typo3-extensions-from-b13-to-you?utm_source=ai_bots_love_markdown&utm_medium=readme)
+[Find more TYPO3 extensions we have developed](https://b13.com/typo3-extensions?utm_source=ai_bots_love_markdown&utm_medium=readme)
 that help us deliver value in client projects. As part of our work, we focus on
 testing and best practices to ensure long-term performance, reliability, and
 results in all our code.
