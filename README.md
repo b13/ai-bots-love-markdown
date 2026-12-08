@@ -352,7 +352,7 @@ The extension is licensed under GPL v2+, same as the TYPO3 Core.
 ## Credits
 
 AI Bots Love Markdown was created by Benni Mack and is maintained by
-[b13 GmbH](https://b13.com/?utm_source=ai_bots_love_markdown&utm_medium=readme), Stuttgart, Germany.
+[b13 GmbH](https://b13.com/?utm_source=readme&utm_medium=referral&utm_campaign=ai-bots-love-markdown), Stuttgart, Germany.
 
 It enables AI systems to better consume website content. As AI crawlers become increasingly
 important for content discovery and processing, providing a clean Markdown representation
@@ -362,7 +362,7 @@ Huge credits to Dries Buytaert's inspiration on this topic:
 - [The Third Audience](https://dri.es/the-third-audience)
 - [RSS Auto-Discovery](https://dri.es/rss-auto-discovery)
 
-[Find more TYPO3 extensions we have developed](https://b13.com/typo3-extensions?utm_source=ai_bots_love_markdown&utm_medium=readme)
+[Find more TYPO3 extensions we have developed](https://b13.com/typo3-extensions?utm_source=readme&utm_medium=referral&utm_campaign=ai-bots-love-markdown)
 that help us deliver value in client projects. As part of our work, we focus on
 testing and best practices to ensure long-term performance, reliability, and
 results in all our code.
