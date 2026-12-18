@@ -17,7 +17,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Check tag
         run: |
@@ -67,10 +67,16 @@ jobs:
           COMMENT: ${{ steps.release.outputs.comment }}
         run: php ~/.composer/vendor/bin/tailor ter:publish --comment "${COMMENT}" "${VERSION}"
 
+      # Manual link: support.docs if there is one, else the homepage.
       - name: Update TER links
         run: |
+          slug=$(jq -r .name composer.json | cut -d/ -f2)
+          docs=$(jq -r '.support.docs // .homepage' composer.json)
+          if [[ "$docs" == https://b13.com/* ]]; then
+            docs="${docs%%\?*}?utm_source=ter&utm_medium=referral&utm_campaign=${slug}"
+          fi
           php ~/.composer/vendor/bin/tailor ter:update \
             --composer "$(jq -r .name composer.json)" \
-            --manual "$(jq -r .support.docs composer.json | sed 's/?.*//')?utm_source=ter&utm_medium=referral&utm_campaign=$(jq -r .name composer.json | cut -d/ -f2)" \
+            --manual "$docs" \
             --repository "$(jq -r .support.source composer.json)" \
             --issues "$(jq -r .support.issues composer.json)"
