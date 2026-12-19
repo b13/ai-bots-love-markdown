@@ -6,6 +6,7 @@ $EM_CONF[$_EXTKEY] = [
     'category' => 'fe',
     'author' => 'b13 GmbH',
     'author_email' => 'typo3@b13.com',
+    'author_company' => 'b13 GmbH',
     'state' => 'stable',
     'version' => '1.0.0',
     'constraints' => [

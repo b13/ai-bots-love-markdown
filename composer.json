@@ -1,8 +1,21 @@
 {
 	"name": "b13/ai-bots-love-markdown",
 	"type": "typo3-cms-extension",
-	"description": "Serve page content as Markdown for AI bots",
+	"description": "Serve TYPO3 pages as Markdown for AI crawlers",
 	"license": "GPL-2.0-or-later",
+	"homepage": "https://b13.com/typo3-extensions/ai-bots-love-markdown?utm_source=packagist&utm_medium=referral&utm_campaign=ai-bots-love-markdown",
+	"authors": [
+		{
+			"name": "b13 GmbH",
+			"homepage": "https://b13.com/?utm_source=packagist&utm_medium=referral&utm_campaign=ai-bots-love-markdown"
+		}
+	],
+	"support": {
+		"docs": "https://b13.com/typo3-extensions/ai-bots-love-markdown/documentation?utm_source=packagist&utm_medium=referral&utm_campaign=ai-bots-love-markdown",
+		"email": "typo3@b13.com",
+		"issues": "https://github.com/b13/ai-bots-love-markdown/issues",
+		"source": "https://github.com/b13/ai-bots-love-markdown"
+	},
 	"require": {
 		"php": "^8.2",
 		"typo3/cms-core": "^13.4 || ^14.0",
