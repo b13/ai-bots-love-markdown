@@ -2,7 +2,7 @@
 
 ## Installation
 
-Use `composer req b13/ai-bots-love-markdown` or install it via TYPO3's Extension Manager.
+This extension requires Composer: it depends on `league/html-to-markdown`, which the TER package does not include. Install it with `composer req b13/ai-bots-love-markdown`.
 
 After installation, add the site set to your site configuration:
 

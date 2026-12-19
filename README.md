@@ -14,12 +14,14 @@ TYPO3 v13.4 LTS and v14, PHP 8.2+.
 
 ## Installation
 
+This extension requires Composer: it depends on `league/html-to-markdown`,
+which the TER package does not include.
+
 ```bash
 composer req b13/ai-bots-love-markdown
 ```
 
-Or install it via TYPO3's Extension Manager. After installation, add the site
-set to your site configuration:
+After installation, add the site set to your site configuration:
 
 ```yaml
 dependencies:
