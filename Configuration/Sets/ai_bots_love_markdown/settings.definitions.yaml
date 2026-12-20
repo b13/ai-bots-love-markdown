@@ -7,6 +7,10 @@ settings:
     type: bool
     default: true
     label: 'Add <link rel="alternate"> tag for Markdown discovery'
+  ai_bots_love_markdown.enableLinkHeader:
+    type: bool
+    default: true
+    label: 'Also send the Markdown alternate as HTTP Link header on HTML pages'
   ai_bots_love_markdown.pageTypeSuffix:
     type: string
     default: 'ai-bots-love.md'

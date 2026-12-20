@@ -60,6 +60,18 @@ The extension automatically adds a `<link>` tag to all HTML pages for Markdown d
 <link rel="alternate" type="text/markdown" href="https://example.com/my-page/ai-bots-love.md" title="Markdown version" />
 ```
 
+HTML pages with this tag also send the same URL as HTTP `Link` header (RFC 8288),
+so agents can find the Markdown version from the response headers alone, for
+example with a `HEAD` request:
+
+```
+Link: <https://example.com/my-page/ai-bots-love.md>; rel="alternate"; type="text/markdown"
+```
+
+The header is added to existing `Link` headers of other extensions. Pages
+without the discovery tag, such as excluded pages, get no header. To turn it
+off, set `ai_bots_love_markdown.enableLinkHeader: false`.
+
 ## Opt-In Behavior
 
 Pages are only converted to Markdown if they contain the `<link rel="alternate" type="text/markdown">` tag.
