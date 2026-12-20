@@ -87,8 +87,9 @@ final readonly class MarkdownResponseMiddleware implements MiddlewareInterface
         }
 
         // Non-excluded pages: pass through unchanged unless a markdown alternate was requested.
+        // HTML responses get the discovery link as HTTP Link header as well (RFC 8288).
         if (!$isMarkdownRequest) {
-            return $response;
+            return $this->addLinkHeader($response, $site instanceof Site ? $site : null);
         }
 
         // Get the HTML content
@@ -313,6 +314,52 @@ final readonly class MarkdownResponseMiddleware implements MiddlewareInterface
             '',
             $html
         );
+    }
+
+    /**
+     * Send the Markdown alternate of an HTML page as HTTP Link header, so agents
+     * can discover it from the headers alone (e.g. with a HEAD request).
+     *
+     * The URL is taken from the discovery tag in the HTML, so header and tag
+     * always point to the same URL. Pages without the tag get no header.
+     * Existing Link headers of other extensions are kept.
+     */
+    private function addLinkHeader(ResponseInterface $response, ?Site $site): ResponseInterface
+    {
+        if ($response->getStatusCode() !== 200) {
+            return $response;
+        }
+        if ($site !== null && !(bool)$site->getSettings()->get('ai_bots_love_markdown.enableLinkHeader', true)) {
+            return $response;
+        }
+
+        $url = $this->extractDiscoveryUrl((string)$response->getBody());
+        if ($url === null) {
+            return $response;
+        }
+
+        return $response->withAddedHeader('Link', '<' . $url . '>; rel="alternate"; type="text/markdown"');
+    }
+
+    /**
+     * Return the href of the <link rel="alternate" type="text/markdown"> tag, or null.
+     */
+    private function extractDiscoveryUrl(string $html): ?string
+    {
+        if (!preg_match(self::MARKDOWN_LINK_PATTERN, $html, $tag)) {
+            return null;
+        }
+        if (!preg_match('/\shref=(["\'])(.*?)\1/i', $tag[0], $href)) {
+            return null;
+        }
+
+        $url = trim(html_entity_decode($href[2], ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+        // A header value must not contain line breaks or the URI delimiters.
+        if ($url === '' || preg_match('/[\s<>]/', $url)) {
+            return null;
+        }
+
+        return $url;
     }
 
     /**
