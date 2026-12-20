@@ -1,12 +1,17 @@
 # Add link rel="alternate" to HTML pages for Markdown discovery
 # The middleware will convert the page to Markdown when this tag is present
-# and the request has Accept: text/markdown header or type=2026
+# and the request has Accept: text/markdown header or the configured page type
 page.headerData.1736000 = TEXT
 page.headerData.1736000 {
     if.isTrue = {$ai_bots_love_markdown.enableDiscoveryTag}
     typolink {
         parameter.data = page:uid
-        additionalParams = &type=2026
+        additionalParams = &type={$ai_bots_love_markdown.pageTypeTypeNum}
+        # Keep the route arguments of the current page (e.g. a news record on a
+        # detail page), so the link points to the Markdown version of this view
+        # and not to the plain page. Untrusted query parameters are not added.
+        addQueryString = 1
+        addQueryString.exclude = type
         forceAbsoluteUrl = 1
         returnLast = url
     }

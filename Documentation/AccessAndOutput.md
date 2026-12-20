@@ -54,7 +54,10 @@ Content converted to Markdown...
 
 ## Auto-Discovery
 
-The extension automatically adds a `<link>` tag to all HTML pages for Markdown discovery:
+The extension automatically adds a `<link>` tag to all HTML pages for Markdown discovery.
+The link keeps the route arguments of the current page: on a detail page of a
+plugin with a route enhancer (for example a news record), it points to the
+Markdown version of that record, not to the Markdown version of the plain page.
 
 ```html
 <link rel="alternate" type="text/markdown" href="https://example.com/my-page/ai-bots-love.md" title="Markdown version" />
